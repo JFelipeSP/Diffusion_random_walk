@@ -3,78 +3,94 @@
 #include <string>
 #include <fstream>
 #include <vector>
-#include "Particle.h"
+#include "Particle.hpp"
 
-double entropy(const int niterations);
+template <class particle_array_t>
+double entropy(particle_array_t &parray, const int &nmolecules, const int &boxside, const int &latticesize);
 
 template <class particle_array_t>
 double probability(int state_index, particle_array_t &parray, const int &nmolecules, const int &boxside, const int &latticesize);
 
-
 int main(int argc, char **argv)
 {
 
-    std::string finput = argv[1];
+    std::string finput = "input.txt";
     std::ifstream fin(finput);
 
     std::vector<int> parameters;
-    double parameter;
+    int parameter;
     while (fin >> parameter)
     {
         parameters.push_back(parameter);
     }
-    
+
     const int BOXSIDE = 200;
     const int NMOLECULES = parameters[0];
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
     const int SEED = parameters[3];
 
-    for (int ii = 1; ii < 64; ++ii)
+    const int box_area = std::pow(BOXSIDE, 2);
+    const int cell_area = std::pow(LATTICESIZE, 2);
+    if (box_area % cell_area != 0)
     {
-        double S = entropy(ii);
+        std::cerr << "Please insert compatible values for the lattice size";
+        return EXIT_FAILURE;
+    }
+
+    std::vector<Particle> bodies;
+    bodies.resize(NMOLECULES);
+
+    for (int ii = 0; ii < NITERATIONS; ii = std::pow(10, ii))
+    {
+        for (auto &molecule : bodies)
+        {
+            molecule.move(SEED);
+        }
+
+        double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
         std::cout << ii << "\t" << S << std::endl;
     }
-}
 
+    return EXIT_SUCCESS;
+}
 
 template <class particle_array_t>
 double probability(int state_index, particle_array_t &parray, const int &nmolecules, const int &boxside, const int &latticesize)
 {
     const int ncolumns = boxside / latticesize;
-    const int box_area = std::pow(boxside, 2.0);
-    const int cell_area = std::pow(latticesize, 2.0);
-    const int ncells = box_area / cell_area;
+    const int box_area = std::pow(boxside, 2);
+    const int cell_area = std::pow(latticesize, 2);
+    const int ncells = box_area / cell_area; //also number of states
     std::vector<int> histo_counts(ncells, 0);
 
-    //for (int n = 0; n < nmolecules; n++)
     for (auto &p : parray)
     {
-        if (p.x >= -boxside/2 && p.x <= boxside/2 && p.y >= -boxside/2 && p.y <= boxside/2)
+        //check particle is inside the box
+        if (p.x >= -boxside / 2 && p.x <= boxside / 2 && p.y >= -boxside / 2 && p.y <= boxside / 2)
         {
-            int i_index = std::floor((p.x + boxside/2)/latticesize);
-            int j_index = std::floor((p.y + boxside/2)/latticesize);
-            histo_counts[i_index*ncolumns + j_index]++;
+            int i_index = std::floor((p.x + boxside / 2) / latticesize);
+            int j_index = std::floor((p.y + boxside / 2) / latticesize);
+            histo_counts[i_index * ncolumns + j_index]++;
         }
-        
     }
-    
-    return (double)histo_counts[state_index] / (nmolecules);
+
+    return (double)histo_counts[state_index] / nmolecules;
 }
 
-
-double entropy(const int niteracion)
+template <class particle_array_t>
+double entropy(particle_array_t &parray, const int &nmolecules, const int &boxside, const int &latticesize)
 {
-
-    double probabilidad = 1.0 / niteracion;
-
+    const int box_area = std::pow(boxside, 2.0);
+    const int cell_area = std::pow(latticesize, 2.0);
+    const int nstates = box_area / cell_area;
     double s = 0.0;
 
-    for (int i = 0; i < niteracion; i++)
+    for (int i = 0; i < nstates; i++)
     {
 
-        s += probabilidad * std::log(probabilidad);
+        s += -probability(i, parray, nmolecules, boxside, latticesize) * std::log(probability(i, parray, nmolecules, boxside, latticesize));
     }
 
-    return s * (-1);
+    return s;
 }
