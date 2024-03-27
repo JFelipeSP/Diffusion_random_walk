@@ -13,27 +13,26 @@ struct Particle
     }
 
     // Function to perform a single random step
-    void move(const int &seed)
+    void move(std::mt19937 &rdm)
     {
         // Generate random direction (up, down, left, right)
-        std::mt19937 gen(seed);
         std::uniform_int_distribution<> dis(0, 3);
-        int direction = dis(gen);
+        int direction = dis(rdm);
 
         // Update position based on direction
         switch (direction)
         {
         case 0:
-            y++;
+            y += 5;
             break;
         case 1:
-            y--;
+            y -= 5;
             break;
         case 2:
-            x++;
+            x += 5;
             break;
         case 3:
-            x--;
+            x -= 5;
             break;
         }
     }

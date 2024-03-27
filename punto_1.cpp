@@ -1,8 +1,10 @@
+
 #include <iostream>
 #include <cmath>
 #include <string>
 #include <fstream>
 #include <vector>
+#include <random>
 #include "Particle.hpp"
 
 template <class particle_array_t>
@@ -41,11 +43,12 @@ int main(int argc, char **argv)
     std::vector<Particle> bodies;
     bodies.resize(NMOLECULES);
 
-    for (int ii = 0; ii < NITERATIONS; ii = std::pow(10, ii))
+    std::mt19937 gen(SEED);
+    for (int ii = 0; ii <= NITERATIONS; ii += 500)
     {
         for (auto &molecule : bodies)
         {
-            molecule.move(SEED);
+            molecule.move(gen);
         }
 
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
@@ -88,8 +91,12 @@ double entropy(particle_array_t &parray, const int &nmolecules, const int &boxsi
 
     for (int i = 0; i < nstates; i++)
     {
-
-        s += -probability(i, parray, nmolecules, boxside, latticesize) * std::log(probability(i, parray, nmolecules, boxside, latticesize));
+        double prob = probability(i, parray, nmolecules, boxside, latticesize);
+        if (prob < 1.0e-3)
+        {
+            continue;
+        }
+        s += -prob * std::log(prob);
     }
 
     return s;
