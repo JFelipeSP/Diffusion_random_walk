@@ -31,7 +31,7 @@ int main(int argc, char **argv)
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
     const int SEED = parameters[3];
-
+    //std::cout<<NITERATIONS<<std::endl;
     const int box_area = std::pow(BOXSIDE, 2);
     const int cell_area = std::pow(LATTICESIZE, 2);
     if (box_area % cell_area != 0)
@@ -92,7 +92,7 @@ double entropy(particle_array_t &parray, const int &nmolecules, const int &boxsi
     for (int i = 0; i < nstates; i++)
     {
         double prob = probability(i, parray, nmolecules, boxside, latticesize);
-        if (prob < 1.0e-3)
+        if (prob < 1.0e-10)
         {
             continue;
         }
