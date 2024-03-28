@@ -44,6 +44,9 @@ int main(int argc, char **argv)
     bodies.resize(NMOLECULES);
 
     std::mt19937 gen(SEED);
+    std::string name;
+    name = "datos.txt"; //Creaión del nombre del archivo de salida
+    std::ofstream outfile(name);
     for (int ii = 0; ii <= NITERATIONS; ii += 500)
     {
         for (auto &molecule : bodies)
@@ -52,9 +55,10 @@ int main(int argc, char **argv)
         }
 
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
-        std::cout << ii << "\t" << S << std::endl;
+        outfile << ii << "\t" << S << "\n";
+        
     }
-
+    outfile.close();
     return EXIT_SUCCESS;
 }
 
@@ -88,7 +92,6 @@ double entropy(particle_array_t &parray, const int &nmolecules, const int &boxsi
     const int cell_area = std::pow(latticesize, 2.0);
     const int nstates = box_area / cell_area;
     double s = 0.0;
-
     for (int i = 0; i < nstates; i++)
     {
         double prob = probability(i, parray, nmolecules, boxside, latticesize);
