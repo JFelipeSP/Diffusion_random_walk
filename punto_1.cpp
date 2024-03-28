@@ -31,6 +31,7 @@ int main(int argc, char **argv)
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
     const int SEED = parameters[3];
+    fin.close();
 
     const int box_area = std::pow(BOXSIDE, 2);
     const int cell_area = std::pow(LATTICESIZE, 2);
@@ -66,7 +67,7 @@ int main(int argc, char **argv)
                 molecule.x++;
             }
         }
-
+        //(gdb) break 71 if ii==984500
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
         std::cout << ii << "\t" << S << std::endl;
     }
@@ -90,6 +91,16 @@ double probability(int state_index, particle_array_t &parray, const int &nmolecu
         {
             int i_index = std::floor((p.x + boxside / 2) / latticesize);
             int j_index = std::floor((p.y + boxside / 2) / latticesize);
+            //Consider the right border as inside the box
+            if (p.x == 100)
+            {
+                i_index -= 1;
+            }
+            //Consider the upper border as inside the box
+            if (p.y == 100)
+            {
+                j_index -= 1;
+            }
             histo_counts[i_index * ncolumns + j_index]++;
         }
     }
