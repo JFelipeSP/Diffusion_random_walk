@@ -49,15 +49,20 @@ int main(int argc, char **argv)
     std::ofstream outfile(name);
     for (int ii = 0; ii <= NITERATIONS; ii += 100)
     {
-        //std::string name1;
-        //name1 = "cordenadas/cordenadas_"+std::to_string(ii)+".txt"; //Creaión del nombre del archivo de salida
-        //std::ofstream outfile1(name1);
         for (auto &molecule : bodies)
         {
             molecule.move(gen);
-            //outfile1 << molecule.x << "\t" << molecule.y << "\n";
+//           
+//            if (ii%100000==0){
+//                std::string name1;
+//                name1 = "cordenadas/cordenadas_"+std::to_string(ii)+".txt"; //Creaión del nombre del archivo de salida
+//                std::ofstream outfile1(name1);
+//                outfile1 << molecule.x << "\t" << molecule.y << "\n";
+//                outfile1.close();
+//                }
+            
         }
-        //outfile1.close();
+        
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
         outfile << ii << "\t" << S << "\n";
         
