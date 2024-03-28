@@ -45,29 +45,32 @@ int main(int argc, char **argv)
     bodies.resize(NMOLECULES);
 
     std::mt19937 gen(SEED);
-    std::string name;
-    name = "datos.txt"; //Creaión del nombre del archivo de salida
-    std::ofstream outfile(name);
-    for (int ii = 0; ii <= NITERATIONS; ii += 100)
+    for (int ii = 0; ii <= NITERATIONS; ii += 500)
     {
         for (auto &molecule : bodies)
         {
             molecule.move(gen);
-//           
-//            if (ii%100000==0){
-//                std::string name1;
-//                name1 = "cordenadas/cordenadas_"+std::to_string(ii)+".txt"; //Creaión del nombre del archivo de salida
-//                std::ofstream outfile1(name1);
-//                outfile1 << molecule.x << "\t" << molecule.y << "\n";
-//                outfile1.close();
-//                }
-            
+            if (molecule.x > BOXSIDE/2)
+            {
+                molecule.x--;
+            }
+            if (molecule.x < -BOXSIDE/2)
+            {
+                molecule.x++;
+            }
+            if (molecule.y > BOXSIDE/2)
+            {
+                molecule.y--;
+            }
+            if (molecule.y < -BOXSIDE/2)
+            {
+                molecule.x++;
+            }
         }
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
-        outfile << ii << "\t" << S << "\n";
-        
+        std::cout << ii << "\t" << S << std::endl;
     }
-    outfile.close();
+
     return EXIT_SUCCESS;
 }
 
@@ -111,10 +114,11 @@ double entropy(particle_array_t &parray, const int &nmolecules, const int &boxsi
     const int cell_area = std::pow(latticesize, 2.0);
     const int nstates = box_area / cell_area;
     double s = 0.0;
+
     for (int i = 0; i < nstates; i++)
     {
         double prob = probability(i, parray, nmolecules, boxside, latticesize);
-        if (prob < 1.0e-10)
+        if (prob < 1.0e-3)
         {
             continue;
         }
