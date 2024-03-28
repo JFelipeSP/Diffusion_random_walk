@@ -23,16 +23,16 @@ struct Particle
         switch (direction)
         {
         case 0:
-            y += 5;
+            y ++;
             break;
         case 1:
-            y -= 5;
+            y --;
             break;
         case 2:
-            x += 5;
+            x ++;
             break;
         case 3:
-            x -= 5;
+            x --;
             break;
         }
     }
