@@ -67,7 +67,6 @@ int main(int argc, char **argv)
                 molecule.x++;
             }
         }
-        //(gdb) break 71 if ii==984500
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
         std::cout << ii << "\t" << S << std::endl;
     }
