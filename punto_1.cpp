@@ -49,7 +49,6 @@ int main(int argc, char **argv)
         for (auto &molecule : bodies)
         {
             molecule.move(gen);
-            
         }
 
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
