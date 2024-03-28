@@ -44,6 +44,8 @@ int main(int argc, char **argv)
     std::vector<Particle> bodies;
     bodies.resize(NMOLECULES);
 
+    std::ofstream fout;
+    fout.open("datos_S1.txt");
     std::mt19937 gen(SEED);
     for (int ii = 0; ii <= NITERATIONS; ii += 500)
     {
@@ -68,9 +70,9 @@ int main(int argc, char **argv)
             }
         }
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
-        std::cout << ii << "\t" << S << std::endl;
+        fout << ii << "\t" << S << std::endl;
     }
-
+    fout.close();
     return EXIT_SUCCESS;
 }
 

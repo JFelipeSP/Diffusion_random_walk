@@ -1,9 +1,9 @@
 #set logscale x 
 set xlabel 'x'
 set ylabel 'Entropía'
-set title 'Malla = 100x100; N Partículas=400' enhanced
+set title 'Malla = 100x100; N° Partículas=400' enhanced
 set term pdf
 set out "entropy.pdf"
-plot "datos.txt" w lp lw 2 ps 1 pt -1 
+plot "datos_S1.txt" w lp lw 2 ps 1 pt -1 
 #replot "pdf_2.txt" w lp lw 4 ps 1 pt 6 t "semilla_2"
 #replot "pdf_5.txt" w lp lw 4 ps 1 pt 4 t "semilla_5"
