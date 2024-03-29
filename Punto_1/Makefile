@@ -6,7 +6,7 @@ all: entropy.pdf
 entropy.pdf: grafica.gp datos_S1.txt
 	gnuplot $<
 
-datos_S1.txt: punto_1.out
+datos_S1.txt: punto_1.out input.txt
 	./punto_1.out
 
 %.out: %.o entropy_prob.o
