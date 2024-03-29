@@ -27,6 +27,7 @@ int main(int argc, char **argv)
     }
 
     const int BOXSIDE = 200;
+    const int STEP_SIZE = 1;
     const int NMOLECULES = parameters[0];
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
@@ -51,22 +52,24 @@ int main(int argc, char **argv)
     {
         for (auto &molecule : bodies)
         {
-            molecule.move(gen);
+            molecule.move(gen, STEP_SIZE);
+
+            //Bounce to keep molecules inside
             if (molecule.x > BOXSIDE/2)
             {
-                molecule.x--;
+                molecule.x -= STEP_SIZE;
             }
             if (molecule.x < -BOXSIDE/2)
             {
-                molecule.x++;
+                molecule.x += STEP_SIZE;
             }
             if (molecule.y > BOXSIDE/2)
             {
-                molecule.y--;
+                molecule.y -= STEP_SIZE;
             }
             if (molecule.y < -BOXSIDE/2)
             {
-                molecule.x++;
+                molecule.x += STEP_SIZE;
             }
         }
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
@@ -93,14 +96,14 @@ double probability(int state_index, particle_array_t &parray, const int &nmolecu
             int i_index = std::floor((p.x + boxside / 2) / latticesize);
             int j_index = std::floor((p.y + boxside / 2) / latticesize);
             //Consider the right border as inside the box
-            if (p.x == 100)
+            if (p.x == boxside/2)
             {
-                i_index -= 1;
+                i_index--;
             }
             //Consider the upper border as inside the box
-            if (p.y == 100)
+            if (p.y == boxside/2)
             {
-                j_index -= 1;
+                j_index--;
             }
             histo_counts[i_index * ncolumns + j_index]++;
         }
