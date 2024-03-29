@@ -1,5 +1,5 @@
 #set logscale x 
-set xlabel 'x'
+set xlabel 'N° iteraciones (tiempo)'
 set ylabel 'Entropía'
 set title 'Caja = 200x200; Malla = 10x10; N° Partículas = 400' enhanced
 set term pdf
