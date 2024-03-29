@@ -2,17 +2,8 @@
 #include <random>
 #include <vector>
 #include <cmath>
-
-using namespace std;
-
-
-const int Lx = 50; // Ancho del espacio
-const int Ly = 50; // Alto del espacio
-
-struct Molecula {
-  int x;
-  int y;
-};
+#include <fstream>
+#include "Particle.hpp"
 
 double constante (int a, int b){
 
@@ -34,72 +25,74 @@ double presion_parcial(int t, float f){
 }
 
 
-int main() {
+int main(){
 
-  int  N = 100; // Número de moléculas
+    int BOXSIDE = 50;
+    int STEP_SIZE = 1;
+    int NMOLECULES = 400 ;
+    int NITERATIONS = 10000;
+    int SEED = 0;
+    double pp;
+    double con;
 
-  double pp;
 
-  double con;
+    std::vector<Particle> moleculas(NMOLECULES);
 
-
-  // Generador de números aleatorios
-  random_device rd;
-  mt19937 gen(rd());
-  uniform_int_distribution<> dist(-1, 1);
-
-  // Vector de moléculas
-  vector<Molecula> moleculas(N);
+    std::mt19937 gen(SEED);
+     // Vector de moléculas
+    
 
   // Inicializar las moléculas
-  for (int i = 0; i < N; i++) {
-    moleculas[i].x = rand() % Lx;
-    moleculas[i].y = rand() % Ly;
+  for (int i = 0; i < NMOLECULES; i++) {
+    moleculas[i].x = rand() % BOXSIDE;
+    moleculas[i].y = rand() % BOXSIDE;
   }
 
   // Simular el movimiento de las moléculas
-  for (int i = 0; i < 10; i++) {
+  //Aqui el i significa el tiempo
 
-    // Mover cada molécula
-    for (int j = 0; j < N; j++) {
+  for (int i = 0; i < NITERATIONS ;i++){
+    for (auto &particula : moleculas) {
+        
+        particula.move(gen,STEP_SIZE);// Generar un movimiento aleatorio
+        
+        // Rebote en las paredes
 
-      // Generar un movimiento aleatorio
-      int dx = dist(gen);
-      int dy = dist(gen);
+        if (particula.x > BOXSIDE) {
 
-      // Actualizar la posición
-      moleculas[j].x += dx;
-      moleculas[j].y += dy;
+            particula.x -= STEP_SIZE;
 
-      // Rebote en las paredes
-      if (moleculas[j].x < 0) {
-        moleculas[j].x = -dx;
-      } else if (moleculas[j].x >= Lx) {
-        moleculas[j].x = Lx - dx;
-      }
+        } else if (particula.x < 0) {
+            
+            particula.x += STEP_SIZE;
+        }
 
-      if (moleculas[j].y < 0) {
-        moleculas[j].y = -dy;
-      } else if (moleculas[j].y >= Ly) {
-        moleculas[j].y = Ly - dy;
-      }
 
-      if (moleculas[j].x==49 && 49>=moleculas[j].y && moleculas[j].x>=39){
+        if (particula.y > BOXSIDE){
+            
+            particula.y -= STEP_SIZE;
+                
+        }else if (particula.y < 0){
+            
+            particula.x += STEP_SIZE;
+        }
+        
+        if (particula.y==49 && 49>=particula.x && particula.x>=39){
 
-          N--;
-          moleculas.resize(N);
+          NMOLECULES--;
+          moleculas.resize(NMOLECULES);
 
       }
     }
 
     // Imprimir la posición de las moléculas
-    for (int j = 0; j < N; j++) {
+    for (int j = 0; j < NMOLECULES; j++) {
 
       con= constante(i,moleculas.size());
       pp=presion_parcial(i,con);
-      cout << "el tiempo actual es "<<i<<" (" << moleculas[j].x << ", " << moleculas[j].y << ") el tamaño actual es: "<<moleculas.size()<<" la constante es: "<<con<<" y el numero de particulas es: "<<pp;
+     std::cout << "el tiempo actual es "<<i<<" (" << moleculas[j].x << ", " << moleculas[j].y << ") la cantidad de particulas es: "<<moleculas.size()<<" la constante es: "<<con<<" y el numero de particulas es: "<<pp;
     }
-    cout << endl;
+    std::cout << std::endl;
   }
 
   return 0;
