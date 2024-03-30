@@ -1,29 +1,10 @@
 #include <iostream>
 #include <random>
 #include <vector>
-#include <cmath>
 #include <fstream>
 #include "Particle.hpp"
-
-double constante (int a, int b){
-
-    double t=a*(1.0);
-
-    double N=b*(1.0);
-
-    double f=((-1)*(t)/log(N));
-
-    return f;
-}
-
-
-double presion_parcial(int t, float f){
-
-    double pp=exp((-1)*(t)/f);
-
-    return pp;
-}
-
+#include "Constante.hpp"
+#include "Presionparcial.hpp"
 
 int main(){
 
@@ -35,13 +16,9 @@ int main(){
     double pp;
     double con;
 
-
     std::vector<Particle> moleculas(NMOLECULES);
-
     std::mt19937 gen(SEED);
      // Vector de moléculas
-    
-
   // Inicializar las moléculas
   for (int i = 0; i < NMOLECULES; i++) {
     moleculas[i].x = rand() % BOXSIDE;
@@ -54,8 +31,7 @@ int main(){
   for (int i = 0; i < NITERATIONS ;i++){
     for (auto &particula : moleculas) {
         
-        particula.move(gen,STEP_SIZE);// Generar un movimiento aleatorio
-        
+        particula.move(gen,STEP_SIZE);// Generar un movimiento aleatorio  
         // Rebote en las paredes
 
         if (particula.x > BOXSIDE) {
@@ -66,7 +42,6 @@ int main(){
             
             particula.x += STEP_SIZE;
         }
-
 
         if (particula.y > BOXSIDE){
             
