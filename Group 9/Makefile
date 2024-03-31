@@ -3,24 +3,44 @@ SHELL:=/bin/bash
 
 all: punto_1.out
 
-plot1: entropy.pdf
+test: test_1.out
+	./test_1.out
 
-plot1_prof: entropy_prof.pdf
+gprof: input-profiling.txt prof_1
+	./prof_1 $<;
+	gprof ./prof_1 gmon.out > gprof-report.txt
 
-entropy_prof.pdf: datos_input-profiling.txt grafica.gp
-	gnuplot grafica_prof.gp
+cachegrind: input-profiling.txt grind_1
+	valgrind --tool=cachegrind ./grind_1 $<;
+	cg_annonate --auto=yes cachegrind.out.PID > cachegrind-report.txt
+#Change PID for actual number
 
-entropy.pdf: datos_input.txt grafica.gp
-	gnuplot grafica.gp
+memcheck: input-profiling.txt datos_S1.txt
+	valgrind --tool=memcheck --leak-check=yes ./grind_1 $<
 
-datos_%.txt: %.txt punto_1.out
+prof_1: punto_1.o entropy_prob.o
+	g++ -Wall -pg -g $^ -o $@
+
+grind_1: punto_1.o entropy_prob.o
+	g++ -g $^ -o $@
+
+plot_1: grafica_1.gp datos_S1.txt
+	gnuplot $<
+
+datos_S1.txt: input.txt punto_1.out
 	./punto_1.out $<
+
+test_1.out: test_1.o entropy_prob.o
+	g++ $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $^ -o $@ -l Catch2Main -l Catch2
 
 %.out: %.o entropy_prob.o
 	g++ -O3 -fsanitize=address -fsanitize=undefined -fsanitize=leak $^ -o $@
+
+test_1.o: test_1.cpp
+	g++ -c $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $^
 
 %.o: %.cpp
 	g++ -c $<
 
 clean:
-	rm -f *.o *.out *.pdf datos_input.txt datos_input-profiling.txt 
+	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt
