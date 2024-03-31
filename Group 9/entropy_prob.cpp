@@ -1,4 +1,4 @@
-#include "entropy_prob.hpp"
+#include "Particle.hpp"
 #include <cmath>
 #include <vector>
 
