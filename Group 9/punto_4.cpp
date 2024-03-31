@@ -56,7 +56,7 @@ int main(){
     for (int i = 0; i < NITERATIONS ;i++){
       for (auto &particula : moleculas) {
         
-        particula.move(gen,STEP_SIZE);// Generar un movimiento aleatorio  
+        particula.move(gen,STEP_SIZE, BOXSIDE);// Generar un movimiento aleatorio  
         // Rebote en las paredes
 
         if (particula.x > BOXSIDE) {
