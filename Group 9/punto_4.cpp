@@ -1,60 +1,99 @@
 #include <iostream>
 #include <random>
 #include <vector>
-#include <cmath>
 #include <fstream>
 #include "Particle.hpp"
+#include "Constante.hpp"
+#include "Presionparcial.hpp"
 
+int main(){
 
-int main(int argc, char **argv)
-{
-	if (argc != 2)
-    {
-        std::cerr << "./punto_4.out input-file.txt" << std::endl;
-        return EXIT_FAILURE;
+   std::string finput = "input.txt";
+   std::ifstream fin(finput);
+
+   std::vector<int> parameters;
+
+   int parameter;
+
+   while (fin >> parameter){
+    
+    parameters.push_back(parameter);
+    
     }
-    std::string finput = argv[1];
-    std::ifstream fin(finput);
+   
 
-    std::vector<int> parameters;
-    int parameter;
-    while (fin >> parameter)
-    {
-        parameters.push_back(parameter);
-    }
-
-    const int BOXSIDE = 200;
+    int BOXSIDE = 50;
     const int STEP_SIZE = 1;
-    const int NMOLECULES = parameters[0];
+    int NMOLECULES = parameters[0];
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
     const int SEED = parameters[3];
     fin.close();
 
-	// Vector de moléculas
-	std::vector<Particle> moleculas(NMOLECULES);
-	std::mt19937 gen(SEED);
 
-	// Simular el movimiento de las moléculas
-	// Aqui el i significa el tiempo
+    std::vector<Particle> moleculas(NMOLECULES);
 
-	std::ofstream fout;
-    fout.open("datos_P4.txt");
-	for (int i = 0; i < NITERATIONS; i++)
-	{
-		for (int j = 0; j < moleculas.size(); j++)
-		{
-			moleculas[j].move(gen, STEP_SIZE, BOXSIDE); // Generar un movimiento aleatorio
-			
-			//Descartar molecula si ésta entra al hueco
-			if (moleculas[j].y == BOXSIDE/2 && 49 >= moleculas[j].x && moleculas[j].x >= 39)
-			{
-				auto it = moleculas.begin() + j;
-				moleculas.erase(it);
-			}
-		}
-		fout << i << "\t" << moleculas.size() << std::endl;
-	}
-	fout.close();
-	return 0;
+    std::ofstream fout;
+
+    std::ofstream fout1;
+
+    fout.open("datos_punto4.txt");
+
+    std::mt19937 gen(SEED);
+    
+    // Inicializar las moléculas
+    
+    for (int i = 0; i < NMOLECULES; i++) {
+    
+    moleculas[i].x = rand() % BOXSIDE;
+    moleculas[i].y = rand() % BOXSIDE;
+    
+    }
+
+    // Simular el movimiento de las moléculas
+    //Aqui el i significa el tiempo
+    
+    for (int i = 0; i < NITERATIONS ;i++){
+      for (auto &particula : moleculas) {
+        
+        particula.move(gen,STEP_SIZE);// Generar un movimiento aleatorio  
+        // Rebote en las paredes
+
+        if (particula.x > BOXSIDE) {
+
+            particula.x -= 2*STEP_SIZE;
+
+        } else if (particula.x < 0) {
+            
+            particula.x += 2*STEP_SIZE;
+        }
+
+        if (particula.y > BOXSIDE){
+            
+            particula.y -= 2*STEP_SIZE;
+                
+        }else if (particula.y < 0){
+            
+            particula.x +=2* STEP_SIZE;
+        }
+        
+        if (particula.y==49 && 49>=particula.x && particula.x>=39){
+
+          NMOLECULES--;
+          moleculas.resize(NMOLECULES);
+
+      }
+    }
+
+    // Imprimir la posición de las moléculas
+    for (int j = 0; j < NMOLECULES; j++) {
+
+      double con= constante(i,moleculas.size());
+      double pp=presion_parcial(i,con);
+     fout <<i<<"\t"<<con<<"\t"<<pp;
+    }
+    std::cout << std::endl;
+  }
+  fout.close();
+  return EXIT_SUCCESS;
 }

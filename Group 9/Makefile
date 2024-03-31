@@ -43,4 +43,4 @@ test_1.o: test_1.cpp
 	g++ -c $<
 
 clean:
-	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt
+	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt datos_dist.txt
