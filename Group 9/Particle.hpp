@@ -13,7 +13,7 @@ struct Particle
     }
 
     // Function to perform a single random step
-    void move(std::mt19937 &rdm, const int &step_size)
+    void move(std::mt19937 &rdm, const int &step_size, const int &boxside)
     {
         // Generate random direction (up, down, left, right)
         std::uniform_int_distribution<> dis(0, 3);
@@ -35,5 +35,11 @@ struct Particle
             x -= step_size;
             break;
         }
+
+        // Bounce to keep molecule inside
+            if (x > boxside / 2) {x -= 2 * step_size;}
+            if (x < -boxside / 2) {x += 2 * step_size;}
+            if (y > boxside / 2) {y -= 2 * step_size;}
+            if (y < -boxside / 2) {y += 2 * step_size;}
     }
 };

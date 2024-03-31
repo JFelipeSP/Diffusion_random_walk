@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <cmath>
 #include <string>
@@ -11,8 +10,12 @@
 
 int main(int argc, char **argv)
 {
-
-    std::string finput = "input.txt";
+    if (argc != 2)
+    {
+        std::cerr << "./punto_1.out input-file.txt" << std::endl;
+        return EXIT_FAILURE;
+    }
+    std::string finput = argv[1];
     std::ifstream fin(finput);
 
     std::vector<int> parameters;
@@ -34,39 +37,21 @@ int main(int argc, char **argv)
     const int cell_area = std::pow(LATTICESIZE, 2);
     if (box_area % cell_area != 0)
     {
-        std::cerr << "Please insert compatible values for the lattice size";
+        std::cerr << "Please insert compatible values for the lattice size" << std::endl;
         return EXIT_FAILURE;
     }
-
     std::vector<Particle> bodies;
     bodies.resize(NMOLECULES);
 
+    std::string foutput = "datos_" + finput;
     std::ofstream fout;
-    fout.open("datos_S1.txt");
+    fout.open(foutput);
     std::mt19937 gen(SEED);
     for (int ii = 0; ii <= NITERATIONS; ii += 500)
     {
         for (auto &molecule : bodies)
         {
-            molecule.move(gen, STEP_SIZE);
-
-            // Bounce to keep molecules inside
-            if (molecule.x > BOXSIDE / 2)
-            {
-                molecule.x -= 2 * STEP_SIZE;
-            }
-            if (molecule.x < -BOXSIDE / 2)
-            {
-                molecule.x += 2 * STEP_SIZE;
-            }
-            if (molecule.y > BOXSIDE / 2)
-            {
-                molecule.y -= 2 * STEP_SIZE;
-            }
-            if (molecule.y < -BOXSIDE / 2)
-            {
-                molecule.x += 2 * STEP_SIZE;
-            }
+            molecule.move(gen, STEP_SIZE, BOXSIDE);
         }
         double S = entropy(bodies, NMOLECULES, BOXSIDE, LATTICESIZE);
         fout << ii << "\t" << S << std::endl;
