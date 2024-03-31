@@ -43,11 +43,10 @@ int main(int argc, char **argv)
     std::vector<Particle> bodies;
     bodies.resize(NMOLECULES);
 
-    std::string foutput = "datos_" + finput;
     std::ofstream fout;
-    fout.open(foutput);
+    fout.open("datos_S1.txt");
     std::mt19937 gen(SEED);
-    for (int ii = 0; ii <= NITERATIONS; ii += 500)
+    for (int ii = 0; ii < NITERATIONS; ii += 83)
     {
         for (auto &molecule : bodies)
         {
@@ -59,3 +58,4 @@ int main(int argc, char **argv)
     fout.close();
     return EXIT_SUCCESS;
 }
+
