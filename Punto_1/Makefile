@@ -16,4 +16,4 @@ datos_S1.txt: punto_1.out input.txt
 	g++ -c $<
 
 clean:
-	rm -f *.o *.out *.pdf datos_S1.txt
+	rm -f *.o *.out *.pdf datos_S1.txt datos_dist.txt
