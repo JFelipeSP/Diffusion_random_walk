@@ -43,4 +43,5 @@ test_1.o: test_1.cpp
 	g++ -c $<
 
 clean:
-	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt datos_dist.txt datos_P4.txt
+	rm -f *.o *.out *.pdf *.log datos_S1.txt gprof-report.txt cachegrind-report.txt datos_dist.txt datos_P4.txt
+	bash -c 'for ((i=100; i<=260; i+=20)) ; do rm datos_$$i.txt ; done'
