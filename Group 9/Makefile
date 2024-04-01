@@ -37,10 +37,10 @@ test_1.out: test_1.o entropy_prob.o
 	g++ -O3 -fsanitize=address -fsanitize=undefined -fsanitize=leak $^ -o $@
 
 test_1.o: test_1.cpp
-	g++ -c $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $^
+	g++ -c $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $<
 
 %.o: %.cpp
 	g++ -c $<
 
 clean:
-	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt datos_dist.txt
+	rm -f *.o *.out *.pdf datos_S1.txt gprof-report.txt cachegrind-report.txt datos_dist.txt datos_P4.txt
