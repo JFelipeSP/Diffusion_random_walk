@@ -80,7 +80,7 @@ int main(int argc, char **argv)
     const int BOXSIDE = 200;
 
     //Punto 1
-    fout_1.open("datos_S1.txt");
+    fout_1.open("datos_P1.txt");
     std::mt19937 gen(SEED);
     for (int ii = 0; ii < NITERATIONS; ii += 83)
     {
@@ -94,7 +94,7 @@ int main(int argc, char **argv)
     fout_1.close();
 
     //Punto 3
-    fout_3.open("datos_dist.txt");
+    fout_3.open("datos_P3.txt");
     for (int ii = 0; ii < NITERATIONS; ii += 42)
     {
         for (auto &molecule : bodies_3)
