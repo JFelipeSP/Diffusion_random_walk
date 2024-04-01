@@ -13,8 +13,8 @@ gprof: input-profiling.txt prof
 
 cachegrind: input-profiling.txt grind
 	valgrind --tool=cachegrind ./grind $<;
-	cg_annonate --auto=yes cachegrind.out.PID > cachegrind-report.txt
-#Change PID for actual number
+	PID=$$(pgrep -f "valgrind.*cachegrind.out");
+	cg_annonate --auto=yes cachegrind.out.$$PID > cachegrind-report.txt
 
 memcheck: input-profiling.txt datos_S1.txt
 	valgrind --tool=memcheck --leak-check=yes ./grind $<
