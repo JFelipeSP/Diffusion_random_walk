@@ -7,8 +7,8 @@
 #include "Particle.hpp"
 #include "entropy_prob.hpp"
 #include "distancia.hpp"
-//#include "Constante.hpp"
-//#include "Presionparcial.hpp"
+#include "Constante.hpp"
+#include "Presionparcial.hpp"
 
 
 int main(int argc, char **argv)
@@ -124,10 +124,10 @@ int main(int argc, char **argv)
 				bodies_4.erase(it);
 			}
 		}
-		//double cons = constante(i,bodies_4.size());		
-		//double pp = presion_parcial(i,cons);
+		double cons = constante(i,bodies_4.size());		
+		double pp = presion_parcial(i,cons);
 		fout_4 << i << "\t" << bodies_4.size() 
-               //<<"\t"<<cons<<"\t"<<pp
+               <<"\t"<<cons<<"\t"<<pp
                <<std::endl;
 	}
 	fout_4.close();
