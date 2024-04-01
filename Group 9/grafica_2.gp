@@ -13,7 +13,7 @@ set format x "%.0t*10^{%T}"
 #}
 
 #DESCOMENTAR ESTA PARTE PARA VER TODO EN UNA SOLA GRÁFICA
-set title "Entropy vs time for various box sizes" enhanced
+set title "Entropia vs tiempo para varios tamaños de caja" enhanced
 set term pdf
-set out "S_vs_t.pdf"
+set out "boxes.pdf"
 plot for [i=0:num_files] 'datos_'.(i*20 + 100).'.txt' w lp lw 2 ps 1 pt -1 title sprintf("%d", i*20 + 100)

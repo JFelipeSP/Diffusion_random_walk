@@ -5,5 +5,5 @@ set format x "%.0t*10^{%T}"
 set term pdf
 set out "distacia.pdf"
 f(x) = x**b
-fit f(x) "datos_dist.txt" via b
-plot "datos_dist.txt", f(x) lc "red" title "fit"
+fit f(x) "datos_P3.txt" via b
+plot "datos_P3.txt", f(x) lc "red" title sprintf("t^{%f}", b)
