@@ -3,8 +3,9 @@ SHELL:=/bin/bash
 
 all: main_j.out
 
-test: test_1.out
-	./test_1.out
+test: test_1.out test_4.out
+	./test_1.out;
+	./test_4.out
 
 gprof: input-profiling.txt prof
 	./prof $<;
@@ -33,13 +34,16 @@ plot_%: grafica_%.gp datos_P%.txt
 datos_P%.txt: input.txt main_j.out
 	./main_j.out $<
 
-test_%.out: test_%.o entropy_prob.o
+test_%.out: test_%.cpp
+	g++ $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $< -o $@ -l Catch2Main -l Catch2
+
+test_1.out: test_1.o entropy_prob.o
 	g++ $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $^ -o $@ -l Catch2Main -l Catch2
 
 %.out: %.o entropy_prob.o
 	g++ -O3 -fsanitize=address -fsanitize=undefined -fsanitize=leak $^ -o $@
 
-test_%.o: test_%.cpp
+test_1.o: test_1.cpp
 	g++ -c $$(pkg-config --cflags catch2) $$(pkg-config --libs-only-L catch2) $<
 
 %.o: %.cpp
