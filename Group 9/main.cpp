@@ -60,7 +60,7 @@ int main(int argc, char **argv)
         const int box_area = std::pow(BOXSIDE, 2);
         std::string fname = "datos_" + std::to_string(BOXSIDE) + ".txt";
         fout.open(fname);
-        fout << 'iteración' << "\t" << 'entropía' << "\t" << "distacia RMS" << std::endl;
+        fout << 'i' << "\t" << 's' << "\t" << "d" << std::endl;
         std::mt19937 gen(SEED);
         for (int ii = 0; ii < NITERATIONS; ii += 83)
         {
