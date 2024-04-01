@@ -1,5 +1,5 @@
 file_base = "datos_"
-num_files = 12
+num_files = 8
 set xlabel 'N° iteraciones (tiempo)'
 set ylabel 'Entropía'
 set format x "%.0t*10^{%T}"
