@@ -6,4 +6,4 @@ set term pdf
 set out "distacia.pdf"
 f(x) = x**b
 fit f(x) "datos_P3.txt" via b
-plot "datos_P3.txt", f(x) lc "red" title sprintf("t^{%f}", b)
+plot "datos_P3.txt", f(x) lc "navy" title sprintf("t^{%f}", b)
