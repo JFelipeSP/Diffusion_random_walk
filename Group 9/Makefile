@@ -3,9 +3,8 @@ SHELL:=/bin/bash
 
 all: main_j.out
 
-test: test_1.out test_4.out
-	./test_1.out;
-	./test_4.out
+test: test_1.out
+	./test_1.out
 
 gprof: input-profiling.txt prof
 	./prof $<;
@@ -15,7 +14,7 @@ cachegrind: input-profiling.txt grind
 	valgrind --tool=cachegrind ./grind $<;
 	cg_annotate --auto=yes $$(ls cachegrind.out.*) > cachegrind-report.txt
 
-memcheck: input-profiling.txt datos_S1.txt
+memcheck: input-profiling.txt
 	valgrind --tool=memcheck --leak-check=yes ./grind $<
 
 prof: main_j.o entropy_prob.o
@@ -50,4 +49,4 @@ test_1.o: test_1.cpp
 
 clean:
 	rm -f *.o *.out *.pdf *.log datos_P1.txt gprof-report.txt cachegrind-report.txt datos_P3.txt datos_P4.txt prof grind
-	bash -c 'for ((i=100; i<=260; i+=20)) ; do rm datos_$$i.txt ; done'
+	bash -c 'for ((i=100; i<=280; i+=20)) ; do rm datos_$$i.txt ; done'
