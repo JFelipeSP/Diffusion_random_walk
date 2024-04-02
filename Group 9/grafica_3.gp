@@ -1,6 +1,6 @@
 set xlabel 'N° iteraciones (tiempo)'
 set ylabel 'Distancia RMS'
-set title 'Tamaño de la gota en función del tiempo' enhanced
+#set title 'Tamaño de la gota en función del tiempo' enhanced
 set format x "%.0t*10^{%T}"
 set term pdf
 set out "distacia.pdf"
