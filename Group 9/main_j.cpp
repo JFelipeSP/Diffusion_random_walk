@@ -26,7 +26,8 @@ int main(int argc, char **argv)
         parameters.push_back(parameter);
     }
 
-    const int STEP_SIZE = 1;
+    const double STEP_SIZE = 1.0;
+    const int TIMESTEP = 72;
     const int NMOLECULES = parameters[0];
     const int LATTICESIZE = parameters[1];
     const int NITERATIONS = parameters[2];
@@ -63,14 +64,14 @@ int main(int argc, char **argv)
         std::string fname = "datos_" + std::to_string(BOXSIDE) + ".txt";
         fout_2.open(fname);
         std::mt19937 gen(SEED);
-        for (int ii = 0; ii <= NITERATIONS; ii += 83)
+        for (int ii = 0; ii <= NITERATIONS; ii += TIMESTEP)
         {
             for (auto &molecule : bodies_2)
             {
                 molecule.move(gen, STEP_SIZE, BOXSIDE);
             }
             double S = entropy(bodies_2, NMOLECULES, BOXSIDE, LATTICESIZE);
-            fout_2 << ii << "\t" << S << std::endl;
+            fout_2 << ii/TIMESTEP << "\t" << S << std::endl;
         }
         fout_2.close();
         bodies_2.clear();
@@ -82,34 +83,34 @@ int main(int argc, char **argv)
     //Punto 1
     fout_1.open("datos_P1.txt");
     std::mt19937 gen(SEED);
-    for (int ii = 0; ii < NITERATIONS; ii += 83)
+    for (int ii = 0; ii < NITERATIONS; ii += TIMESTEP)
     {
         for (auto &molecule : bodies_1)
         {
             molecule.move(gen, STEP_SIZE, BOXSIDE);
         }
         double S = entropy(bodies_1, NMOLECULES, BOXSIDE, LATTICESIZE);
-        fout_1 << ii << "\t" << S << std::endl;
+        fout_1 << ii/TIMESTEP << "\t" << S << std::endl;
     }
     fout_1.close();
 
     //Punto 3
     fout_3.open("datos_P3.txt");
-    for (int ii = 0; ii < NITERATIONS; ii += 42)
+    for (int ii = 0; ii < NITERATIONS; ii += TIMESTEP)
     {
         for (auto &molecule : bodies_3)
         {
             molecule.move(gen, STEP_SIZE, BOXSIDE);
         }
         double distan = dist(bodies_3,NMOLECULES);
-        fout_3 << ii << "\t" << distan << std::endl;
+        fout_3 << ii/TIMESTEP << "\t" << distan << std::endl;
     }
     fout_3.close();
 
 
     //Punto 4
     fout_4.open("datos_P4.txt");
-	for (int i = 0; i < NITERATIONS; i++)
+	for (int ii = 0; ii < NITERATIONS; ii++)
 	{
 		for (int j = 0; j < bodies_4.size(); j++)
 		{
@@ -122,7 +123,7 @@ int main(int argc, char **argv)
 				bodies_4.erase(it);
 			}
 		}
-		fout_4 << i << "\t" << bodies_4.size() <<std::endl;
+		fout_4 << ii << "\t" << bodies_4.size() <<std::endl;
 	}
 	fout_4.close();
 
