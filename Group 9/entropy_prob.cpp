@@ -46,7 +46,7 @@ double entropy(std::vector<Particle> &parray, const int &nmolecules, const int &
     for (int i = 0; i < nstates; i++)
     {
         double prob = probability(i, parray, nmolecules, boxside, latticesize);
-        if (prob < 1.0e-3)
+        if (prob < 1.0e-4)
         {
             continue;
         }
