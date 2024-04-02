@@ -37,9 +37,9 @@ struct Particle
         }
 
         // Bounce to keep molecule inside
-            if (x > boxside / 2) {x -= 2 * step_size;}
-            if (x < -boxside / 2) {x += 2 * step_size;}
-            if (y > boxside / 2) {y -= 2 * step_size;}
-            if (y < -boxside / 2) {y += 2 * step_size;}
+        if (x > boxside / 2) {x -= 2 * step_size;}
+        if (x < -boxside / 2) {x += 2 * step_size;}
+        if (y > boxside / 2) {y -= 2 * step_size;}
+        if (y < -boxside / 2) {y += 2 * step_size;}
     }
 };
