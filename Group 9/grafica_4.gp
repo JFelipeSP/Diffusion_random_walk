@@ -1,4 +1,4 @@
-set xlabel 'tiempo'
+set xlabel 'N° iteraciones (tiempo)'
 set ylabel 'N° Partículas / Presión parcial'
 #set title 'N° Partículas en función del tiempo' enhanced
 set term pdf
