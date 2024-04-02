@@ -13,7 +13,7 @@ int main(int argc, char **argv)
 {
     if (argc != 2)
     {
-        std::cerr << "./punto_1.out input-file.txt" << std::endl;
+        std::cerr << "./main_j.out input-file.txt" << std::endl;
         return EXIT_FAILURE;
     }
     std::string finput = argv[1];
