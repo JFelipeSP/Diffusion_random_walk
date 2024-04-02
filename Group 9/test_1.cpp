@@ -7,7 +7,7 @@
 TEST_CASE("All molecules stay within boundaries after movement")
 {
     const int BOXSIDE = 200;
-    const int STEP_SIZE = 1;
+    const double STEP_SIZE = 1.0;
     const int NMOLECULES = 400;
     const int LATTICESIZE = 20;
     const int NITERATIONS = 1000000;
@@ -35,7 +35,7 @@ TEST_CASE("All molecules stay within boundaries after movement")
 TEST_CASE("Calculated histogram indexes are within boundaries")
 {
     const int BOXSIDE = 200;
-    const int STEP_SIZE = 1;
+    const double STEP_SIZE = 1.0;
     const int NMOLECULES = 400;
     const int LATTICESIZE = 20;
     const int NITERATIONS = 1000000;
@@ -53,8 +53,8 @@ TEST_CASE("Calculated histogram indexes are within boundaries")
         {
             molecule.move(gen, STEP_SIZE, BOXSIDE);
 
-            int i_index = std::floor((molecule.x + BOXSIDE / 2) / LATTICESIZE);
-            int j_index = std::floor((molecule.y + BOXSIDE / 2) / LATTICESIZE);
+            int i_index = std::floor((molecule.x + BOXSIDE / 2.0) / LATTICESIZE);
+            int j_index = std::floor((molecule.y + BOXSIDE / 2.0) / LATTICESIZE);
             if (molecule.x == BOXSIDE / 2) {i_index--;}
             if (molecule.y == BOXSIDE / 2) {j_index--;}
 
@@ -69,7 +69,7 @@ TEST_CASE("Calculated histogram indexes are within boundaries")
 TEST_CASE("Entropy stabilizes after equilibrium")
 {
     const int BOXSIDE = 200;
-    const int STEP_SIZE = 1;
+    const double STEP_SIZE = 1.0;
     const int NMOLECULES = 400;
     const int LATTICESIZE = 20;
     const int NITERATIONS = 1000000;
