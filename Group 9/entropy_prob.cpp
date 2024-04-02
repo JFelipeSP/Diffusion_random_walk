@@ -2,7 +2,6 @@
 #include <cmath>
 #include <vector>
 
-
 double probability(int state_index, std::vector<Particle> &parray, const int &nmolecules, const int &boxside, const int &latticesize)
 {
     const int ncolumns = boxside / latticesize;
@@ -13,28 +12,23 @@ double probability(int state_index, std::vector<Particle> &parray, const int &nm
 
     for (auto &p : parray)
     {
-        // check particle is inside the box
-        if (p.x >= -boxside / 2 && p.x <= boxside / 2 && p.y >= -boxside / 2 && p.y <= boxside / 2)
+        int i_index = std::floor((p.x + boxside / 2.0) / latticesize);
+        int j_index = std::floor((p.y + boxside / 2.0) / latticesize);
+        // Consider the right border as inside the box
+        if (p.x == boxside / 2.0)
         {
-            int i_index = std::floor((p.x + boxside / 2) / latticesize);
-            int j_index = std::floor((p.y + boxside / 2) / latticesize);
-            // Consider the right border as inside the box
-            if (p.x == boxside / 2)
-            {
-                i_index--;
-            }
-            // Consider the upper border as inside the box
-            if (p.y == boxside / 2)
-            {
-                j_index--;
-            }
-            histo_counts[i_index * ncolumns + j_index]++;
+            i_index--;
         }
+        // Consider the upper border as inside the box
+        if (p.y == boxside / 2.0)
+        {
+            j_index--;
+        }
+        histo_counts[i_index * ncolumns + j_index]++;
     }
 
     return (double)histo_counts[state_index] / nmolecules;
 }
-
 
 double entropy(std::vector<Particle> &parray, const int &nmolecules, const int &boxside, const int &latticesize)
 {
