@@ -7,8 +7,6 @@
 #include "Particle.hpp"
 #include "entropy_prob.hpp"
 #include "distancia.hpp"
-#include "Constante.hpp"
-#include "Presionparcial.hpp"
 
 
 int main(int argc, char **argv)
@@ -49,8 +47,8 @@ int main(int argc, char **argv)
     std::ofstream fout_3;
     std::ofstream fout_4;
 
-    //Punto 2 340
-    for (int BOXSIDE = 100; BOXSIDE <= 260; BOXSIDE += 20)
+    //Punto 2
+    for (int BOXSIDE = 100; BOXSIDE <= 280; BOXSIDE += 20)
     {
         const int box_area = std::pow(BOXSIDE, 2);
         const int cell_area = std::pow(LATTICESIZE, 2);
@@ -124,11 +122,7 @@ int main(int argc, char **argv)
 				bodies_4.erase(it);
 			}
 		}
-		double cons = constante(i,bodies_4.size());		
-		double pp = presion_parcial(i,cons);
-		fout_4 << i << "\t" << bodies_4.size() 
-               <<"\t"<<cons<<"\t"<<pp
-               <<std::endl;
+		fout_4 << i << "\t" << bodies_4.size() <<std::endl;
 	}
 	fout_4.close();
 
