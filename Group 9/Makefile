@@ -23,7 +23,7 @@ prof: main_j.o entropy_prob.o
 grind: main_j.o entropy_prob.o
 	g++ -g $^ -o $@
 
-plot_2: grafica_2.gp
+plot_2: grafica_2.gp datos_P%.txt
 	gnuplot $<
 
 plot_%: grafica_%.gp datos_P%.txt
