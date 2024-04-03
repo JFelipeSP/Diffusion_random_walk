@@ -23,8 +23,8 @@ prof: main_j.o entropy_prob.o
 grind: main_j.o entropy_prob.o
 	g++ -g $^ -o $@
 
-plot_2: grafica_2.gp datos_P%.txt
-	gnuplot $<
+plot_2: Analisis_datos.py datos_P%.txt
+	python $<
 
 plot_%: grafica_%.gp datos_P%.txt
 	gnuplot $<
@@ -49,4 +49,4 @@ test_1.o: test_1.cpp
 
 clean:
 	rm -f *.o *.out *.pdf *.log datos_P1.txt gprof-report.txt cachegrind-report.txt datos_P3.txt datos_P4.txt prof grind
-	bash -c 'for ((i=100; i<=280; i+=20)) ; do rm datos_$$i.txt ; done'
+	bash -c 'for ((i=100; i<=260; i+=40)) ; do rm datos_$$i.txt ; done'

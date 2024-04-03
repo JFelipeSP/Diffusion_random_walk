@@ -49,7 +49,7 @@ int main(int argc, char **argv)
     std::ofstream fout_4;
 
     //Punto 2
-    for (int BOXSIDE = 100; BOXSIDE <= 280; BOXSIDE += 20)
+    for (int BOXSIDE = 100; BOXSIDE <= 260; BOXSIDE += 40)
     {
         const int box_area = std::pow(BOXSIDE, 2);
         const int cell_area = std::pow(LATTICESIZE, 2);
