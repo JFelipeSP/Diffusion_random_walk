@@ -64,7 +64,7 @@ int main(int argc, char **argv)
         std::string fname = "datos_" + std::to_string(BOXSIDE) + ".txt";
         fout_2.open(fname);
         std::mt19937 gen(SEED);
-        for (int ii = 0; ii <= NITERATIONS; ii += TIMESTEP)
+        for (int ii = 0; ii < NITERATIONS; ii += TIMESTEP)
         {
             for (auto &molecule : bodies_2)
             {
@@ -117,7 +117,7 @@ int main(int argc, char **argv)
 			bodies_4[j].move(gen, STEP_SIZE, BOXSIDE); // Generar un movimiento aleatorio
 			
 			//Descartar molecula si ésta entra al hueco
-			if (bodies_4[j].y == BOXSIDE/2 && 49 >= bodies_4[j].x && bodies_4[j].x >= 39)
+			if (bodies_4[j].y == BOXSIDE/2.0 && 49 >= bodies_4[j].x && bodies_4[j].x >= 39)
 			{
 				auto it = bodies_4.begin() + j;
 				bodies_4.erase(it);
