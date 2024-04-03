@@ -6,4 +6,4 @@ set format x "%.0t*10^{%T}"
 set out "PresionP.pdf"
 g(x) = a*exp(-x/b)
 fit g(x) "datos_P4.txt" via a, b
-plot "datos_P4.txt", g(x) lc "navy" title sprintf("%f*exp(-t / %f)", a, b)
+plot "datos_P4.txt", g(x) lc "red" lw 3 title sprintf("%f*exp(-t / %f)", a, b)
